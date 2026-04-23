@@ -31,7 +31,7 @@ export default function Dashboard() {
     const fetchStats = async () => {
       try {
         setLoading(true);
-        const response = await apiClient.get<DashboardStats>('/users/dashboard-stats');
+        const response = await apiClient.get<DashboardStats>('/admin/users/dashboard-stats');
         setStats(response.data);
         setError(null);
       } catch (err) {

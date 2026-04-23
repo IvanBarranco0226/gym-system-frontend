@@ -1,7 +1,7 @@
 import axios, { type InternalAxiosRequestConfig } from 'axios';
 
 export const apiClient = axios.create({
-  baseURL: 'http://192.168.100.51:8080/api/admin',
+  baseURL: 'http://172.25.115.117:8080/api',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -25,7 +25,8 @@ apiClient.interceptors.request.use(
 apiClient.interceptors.response.use(
   (response) => response,
   (error: any) => {
-    if (error.response && error.response.status === 401) {
+    // Evitamos el bucle de redirección si el error 401 ocurre en el propio login
+    if (error.response && error.response.status === 401 && !error.config.url.includes('/auth/login')) {
       localStorage.removeItem('gym_token');
       window.location.href = '/login'; 
     }

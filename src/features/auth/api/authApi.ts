@@ -24,7 +24,7 @@ export interface UpdatePasswordRequest {
 // 3. Tipamos la función para que reciba las credenciales y prometa una respuesta
 export const loginUser = async (credentials: LoginCredentials): Promise<AuthResponse> => {
   // Le decimos a axios qué tipo de dato va a recibir: <AuthResponse>
-  const response = await apiClient.post<AuthResponse>('/users/login', credentials);
+  const response = await apiClient.post<AuthResponse>('/auth/login', credentials);
   
   const { token } = response.data; 
   localStorage.setItem('gym_token', token);
@@ -33,7 +33,7 @@ export const loginUser = async (credentials: LoginCredentials): Promise<AuthResp
 };
 
 export const updatePassword = async (data: UpdatePasswordRequest): Promise<void> => {
-  await apiClient.put('/users/update-password', data);
+  await apiClient.put('/auth/update-password', data);
 };
 
 export const logoutUser = (): void => {
